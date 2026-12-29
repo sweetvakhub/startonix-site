@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Startonix Tech Solutions LLC | Applied AI, Cloud Productivity & Online Safety</title>
+  <meta name="description" content="Applied AI workflows, cloud productivity, and online safety training for Houston entrepreneurs and career builders." />
+  <style>
+    :root {
+      --bg-dark: #0b1120;
+      --bg-card: #111827;
+      --bg-input: #1e293b;
+      --border-subtle: #334155;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --accent-green: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    header {
+      background-color: var(--bg-dark);
+      border-bottom: 1px solid #1e293b;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 1.15rem;
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    /* Hero Section */
+    .hero {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      text-align: center;
+      padding: 5.5rem 1.5rem 6rem;
+    }
+
+    .hero-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+      line-height: 1.15;
+    }
+
+    .hero p {
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      color: var(--text-muted);
+      margin-bottom: 2.25rem;
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 1.05rem;
+      padding: 0.9rem 2.1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      background-color: var(--bg-input);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.9rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background-color: #334155;
+      color: #ffffff;
+    }
+
+    /* Services Section */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 3rem;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-header p {
+      color: #475569;
+      font-size: 1.05rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      color: #0f172a;
+    }
+
+    .card p {
+      color: #475569;
+      font-size: 0.98rem;
+    }
+
+    /* Community Impact & Live Tools Band */
+    .tools-band {
+      background-color: #eff6ff;
+      border-top: 1px solid #bfdbfe;
+      border-bottom: 1px solid #bfdbfe;
+    }
+
+    .tools-card {
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 2.5rem;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.06);
+    }
+
+    .tools-card h2 {
+      font-size: 1.75rem;
+      color: #0f172a;
+      margin-bottom: 0.6rem;
+    }
+
+    .tools-card > p {
+      color: #475569;
+      font-size: 1.02rem;
+      margin-bottom: 1.75rem;
+      max-width: 720px;
+    }
+
+    .featured-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .tool-link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      color: #1d4ed8;
+      border: 1px solid #93c5fd;
+      text-decoration: none;
+      padding: 0.9rem 1.15rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      transition: background-color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+
+    .tool-link-btn:hover {
+      background: #dbeafe;
+      border-color: #2563eb;
+      transform: translateY(-1px);
+    }
+
+    /* Why Startonix Strip */
+    .about-band {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .about-list {
+      list-style: none;
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .about-list li {
+      color: #334155;
+      font-weight: 500;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+
+    .about-list li::before {
+      content: "✓";
+      color: var(--primary);
+      font-weight: 800;
+      position: absolute;
+      left: 0;
+    }
+
+    /* Workshop & Partner Inquiries Band */
+    .inquiry-cta-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 2.5rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .inquiry-cta-card h2 {
+      font-size: 1.75rem;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+    }
+
+    .inquiry-cta-card p {
+      color: #475569;
+      margin-bottom: 1rem;
+    }
+
+    .inquiry-details {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin: 1.25rem 0 1.75rem;
+      font-size: 1rem;
+    }
+
+    .inquiry-details a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .inquiry-details a:hover {
+      text-decoration: underline;
+    }
+
+    /* Contact Popup Modal */
+    .contact-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(11, 17, 32, 0.8);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      overflow-y: auto;
+    }
+
+    .contact-modal-overlay.open {
+      display: flex;
+    }
+
+    .contact-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      margin: auto;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 2.25rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 1.1rem;
+      right: 1.25rem;
+      background: #1e293b;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      font-size: 1.4rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .modal-close-btn:hover {
+      background-color: #334155;
+      color: #ffffff;
+    }
+
+    .contact-wrapper h2 {
+      font-size: 1.65rem;
+      margin-bottom: 0.4rem;
+      padding-right: 2.5rem;
+    }
+
+    .contact-wrapper > p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      font-size: 0.96rem;
+    }
+
+    .direct-info-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .info-pill {
+      flex: 1 1 240px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      padding: 0.7rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+
+    .info-pill span,
+    .info-pill a {
+      color: var(--text-main);
+      font-weight: 600;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s;
+    }
+
+    .copy-btn:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .copy-btn.copied {
+      background-color: var(--accent-green);
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.8rem 0.95rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-input);
+      color: var(--text-main);
+      font-size: 0.98rem;
+      font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .form-actions .btn-primary {
+      flex: 2;
+    }
+
+    .form-actions .btn-secondary {
+      flex: 1;
+      text-align: center;
+    }
+
+    .payment-note {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid #1e293b;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--bg-dark);
+      color: #94a3b8;
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      margin-top: 2rem;
+      font-size: 0.92rem;
+    }
+
+    footer a {
+      color: #cbd5e1;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-links {
+      margin-bottom: 0.75rem;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">Startonix Tech Solutions LLC</a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#tools">Live Tools</a>
+        <a href="#about">About</a>
+        <a href="#contact" onclick="openContactModal(event)">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>Startonix Tech Solutions LLC</h1>
+      <p>
+        Applied AI workflows, cloud productivity, and online safety training for Houston entrepreneurs and career builders.
+      </p>
+      <button type="button" class="btn-primary" onclick="openContactModal()">Contact Us</button>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="section">
+    <div class="section-header">
+      <h2>Practical Technology &amp; Digital Readiness</h2>
+      <p>Clear, hands-on consulting and workshops built for small business owners, community organizations, and career transitioners.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <span class="card-badge">AI &amp; Automation</span>
+        <h3>Business AI Readiness</h3>
+        <p>Focused workshops showing local owners how to streamline customer communication and daily operations with practical AI tools.</p>
+      </div>
+
+      <div class="card">
+        <span class="card-badge">Career &amp; Cloud</span>
+        <h3>Career Digital Skills</h3>
+        <p>Practical job preparation, workspace productivity, and technical literacy for Greater Houston workers.</p>
+      </div>
+
+      <div class="card">
+        <span class="card-badge">Cyber Hygiene</span>
+        <h3>Scam &amp; Phishing Triage</h3>
+        <p>Interactive sessions and checklists helping teams and applicants detect fraudulent outreach and protect sensitive accounts.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Restored Community Impact & Live Tools Section -->
+  <section id="tools" class="tools-band">
+    <div class="section">
+      <div class="tools-card">
+        <h2>Community Impact &amp; Live Tools</h2>
+        <p>Created by founder Valentine Onazi to equip Houston learners and small businesses with practical AI and online safety utilities.</p>
+        <div class="featured-links">
+          <a class="tool-link-btn" href="https://sweetvakhub.github.io/job-scam-triage-kit/" target="_blank" rel="noopener">
+            <span>Job-Scam Triage Kit</span>
+            <span>&rarr;</span>
+          </a>
+          <a class="tool-link-btn" href="https://sweetvakhub.github.io/ai-career-toolkit/" target="_blank" rel="noopener">
+            <span>AI Career Toolkit</span>
+            <span>&rarr;</span>
+          </a>
+          <a class="tool-link-btn" href="https://perscholas.org" target="_blank" rel="noopener">
+            <span>Per Scholas Feature</span>
+            <span>&rarr;</span>
+          </a>
+          <a class="tool-link-btn" href="https://forms.gle" target="_blank" rel="noopener">
+            <span>Workshop Feedback</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Local Focus Section -->
+  <section id="about" class="about-band">
+    <div class="section">
+      <div class="about-grid">
+        <div>
+          <h2 style="font-size: 1.85rem; margin-bottom: 0.75rem;">Built for Houston Entrepreneurs &amp; Career Builders</h2>
+          <p style="color: #475569;">
+            Startonix Tech Solutions LLC bridges the gap between enterprise IT discipline and everyday usability—helping local founders and professionals adopt modern tools safely without unnecessary complexity.
+          </p>
+        </div>
+        <div>
+          <ul class="about-list">
+            <li>1-on-1 business workflow &amp; cloud consultations</li>
+            <li>Group workshops on AI readiness &amp; phishing defense</li>
+            <li>Plain-English guidance with step-by-step documentation</li>
+            <li>Houston-based with virtual sessions available nationwide</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workshop & Partner Inquiries Section -->
+  <section class="section">
+    <div class="inquiry-cta-card">
+      <h2>Workshop &amp; Partner Inquiries</h2>
+      <p>Startonix Tech Solutions LLC &bull; Houston, TX</p>
+      <div class="inquiry-details">
+        <span><strong>Phone:</strong> <a href="tel:+12819405068">(281) 940-5068</a></span>
+        <span><strong>Email:</strong> <a href="#contact" onclick="openContactModal(event)">info@startonixtech.com</a></span>
+      </div>
+      <button type="button" class="btn-primary" onclick="openContactModal()">Send an Inquiry</button>
+    </div>
+  </section>
+
+  <!-- Contact Popup Modal -->
+  <div id="contactModal" class="contact-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="handleBackdropClick(event)">
+    <div class="contact-wrapper">
+      <button type="button" class="modal-close-btn" aria-label="Close contact form" onclick="closeContactModal()">&times;</button>
+
+      <h2 id="modalTitle">Contact Startonix Tech Solutions</h2>
+      <p>Send a message below or copy our direct email and phone number to reach out.</p>
+
+      <!-- Direct Contact Pills -->
+      <div class="direct-info-bar">
+        <div class="info-pill">
+          <span id="biz-email">info@startonixtech.com</span>
+          <button type="button" class="copy-btn" id="copy-btn" onclick="copyEmail()">Copy Email</button>
+        </div>
+        <div class="info-pill">
+          <a href="tel:+12819405068">(281) 940-5068</a>
+          <span style="font-size: 0.8rem; color: #94a3b8; font-weight: 400;">Houston, TX</span>
+        </div>
+      </div>
+
+      <!-- Web3Forms Contact Form -->
+      <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="cfd1e667-d4f0-4ecd-8bc6-3127aaa47f5e" />
+        <input type="hidden" name="subject" value="New Website Inquiry - Startonix Tech Solutions LLC" />
+        <input type="hidden" name="from_name" value="Startonix Website" />
+        <input type="checkbox" name="botcheck" style="display: none;" />
+
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" placeholder="Jane Doe" required />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Your Email</label>
+          <input type="email" id="email" name="email" placeholder="jane@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="topic">Topic</label>
+          <select id="topic" name="topic">
+            <option value="Business AI Readiness">Business AI Readiness</option>
+            <option value="Career Digital Skills">Career Digital Skills</option>
+            <option value="Scam & Phishing Triage Workshop">Scam &amp; Phishing Triage Workshop</option>
+            <option value="General Inquiry">General Inquiry</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">How can we help you?</label>
+          <textarea id="message" name="message" rows="4" placeholder="Tell us a bit about your goals or project..." required></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Send Message</button>
+          <button type="button" class="btn-secondary" onclick="closeContactModal()">Cancel</button>
+        </div>
+      </form>
+
+      <div class="payment-note">
+        <strong>Accepted Payment Methods:</strong> Zelle, ACH, and major cards. Official payment instructions are provided directly on your invoice.
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-links">
+      <span>Startonix Tech Solutions LLC</span>
+      <span>•</span>
+      <a href="tel:+12819405068">(281) 940-5068</a>
+      <span>•</span>
+      <a href="#contact" onclick="openContactModal(event)">info@startonixtech.com</a>
+    </div>
+    <p>&copy; 2026 Startonix Tech Solutions LLC. Houston, Texas. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const contactModal = document.getElementById("contactModal");
+
+    function openContactModal(event) {
+      if (event) event.preventDefault();
+      contactModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeContactModal() {
+      contactModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function handleBackdropClick(event) {
+      if (event.target === contactModal) {
+        closeContactModal();
+      }
+    }
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && contactModal.classList.contains("open")) {
+        closeContactModal();
+      }
+    });
+
+    function copyEmail() {
+      navigator.clipboard.writeText("info@startonixtech.com");
+      const btn = document.getElementById("copy-btn");
+      btn.textContent = "Copied!";
+      btn.classList.add("copied");
+      setTimeout(() => {
+        btn.textContent = "Copy Email";
+        btn.classList.remove("copied");
+      }, 2200);
+    }
+  </script>
+
+</body>
+</html>
